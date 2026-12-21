@@ -49,46 +49,58 @@ function ProgramBody(){var E;const[t,e]=useState(loadState),[r,d]=useState(!1),[
 const MENU = [
   { key: "shoulder", label: "어깨", items: [
     ["덤벨 OHP (앉아서)", "3 × 12", "3", "어깨 전면 · 앉아서 · 귀 라인까지", "아놀드프레스 3kg"],
-    ["덤벨 레터럴레이즈", "3 × 12", "3", "어깨 측면 · T자 · 새끼손가락 먼저 · 무거우면 2", "케이블 레터럴 5kg"]
+    ["머신 숄더프레스", "3 × 12", "가볍게", "덤벨존 막힐 때 · 손잡이 어깨 높이 · 등 기대고"],
+    ["덤벨 레터럴레이즈", "3 × 12", "3", "어깨 측면 · T자 · 새끼손가락 먼저 · 무거우면 2"],
+    ["케이블 레터럴 (한 팔)", "3 × 12", "5", "최하단 핀 · 기둥 잡고 몸 기울임 · 새끼손가락 먼저", "덤벨 레터럴 3kg"]
   ]},
-  { key: "lower", label: "하체", items: [
+  { key: "squat", label: "하체 — 앞 (스쿼트)", items: [
     ["고블릿 스쿼트", "3 × 10", "12", "발 정면 15° · 가슴 앞 · 무릎 먼저"],
-    ["스미스 백스쿼트", "3 × 10", "양쪽 5", "발끝 20° · 발이 봉보다 앞", "고블릿 스쿼트"],
+    ["스미스 백스쿼트", "3 × 10", "양쪽 5", "발끝 20° · 뒤꿈치가 봉보다 15~20cm 앞", "고블릿 스쿼트"],
+    ["레그프레스", "3 × 12", "각 15", "발 중앙 · 사두", "핵스쿼트 / V스쿼트"],
+    ["스미스 리버스 런지", "3 × 10 좌우", "봉만", "한 발 뒤로 크게 · 앞무릎 안 밀림 · 왼무릎 부담 적음", "레그프레스 한 발씩 각 20"],
+    ["레그 익스텐션", "3 × 10", "20", "왼무릎 워밍업 10kg×8 먼저 · 사두 고립", "고블릿 스쿼트"]
+  ]},
+  { key: "hinge", label: "하체 — 뒤 (햄·둔근)", items: [
     ["덤벨 RDL", "3 × 12", "양손 8", "엉덩이 뒤로 · 등 곧게 · 무릎 각도 고정"],
     ["바벨 RDL", "3 × 10", "양쪽 5", "총 30kg · 바 다리 스치며 · 그립 한계 체크", "덤벨 RDL 양손 10"],
-    ["레그프레스", "3 × 12", "각 15", "발 중앙 · 사두", "핵스쿼트 / V스쿼트"],
-    ["힙쓰러스트 (머신)", "3 × 12", "양쪽 10", "맨 위에서 정강이 수직", "덤벨 힙쓰러스트 15kg"]
+    ["힙쓰러스트 (머신)", "3 × 12", "양쪽 10", "맨 위에서 정강이 수직", "덤벨 힙쓰러스트 15kg"],
+    ["라잉 레그컬", "3 × 10", "12.5", "내릴 때 3초 · 무릎 굽힘은 RDL로 대체 안 됨", "시티드 레그컬"]
   ]},
   { key: "push", label: "상체 — 밀기", items: [
     ["덤벨 벤치프레스", "3 × 12", "5", "팔꿈치 45° · 가슴 중부"],
     ["스미스 플랫 벤치", "3 × 12", "양쪽 2.5", "봉이 명치 라인 · 견갑 모아 고정", "덤벨 벤치 5kg"],
-    ["체스트프레스 (수평)", "3 × 12", "가볍게", "손잡이 가슴 높이 · 앞으로 밀기", "덤벨 벤치 5kg"]
+    ["체스트프레스 (수평)", "3 × 12", "가볍게", "손잡이 가슴 높이 · 앞으로 밀기", "덤벨 벤치 5kg"],
+    ["스미스 인클라인 프레스", "3 × 10", "양쪽 5", "윗가슴 · 벤치 30도 · 봉은 쇄골~윗가슴", "덤벨 인클라인 4kg"]
   ]},
   { key: "pull", label: "상체 — 당기기", items: [
     ["랫풀다운 (맥그립)", "3 × 12", "15", "맥그립만 · 와이드 섞지 말 것 · 견갑 먼저", "친업 (어시)"],
     ["케이블 시티드 로우", "3 × 12", "15", "팔꿈치 뒤로 · 등 상부", "머신 로우"],
+    ["머신 로우 (가슴 패드)", "3 × 12", "가볍게", "가슴 패드 밀착 · 팔꿈치 뒤로 · 등 상부", "케이블 시티드 로우"],
     ["덤벨 원암로우", "3 × 10 좌우", "5", "팔꿈치 몸 뒤로 · 좌우 차이 기록"]
   ]},
   { key: "extra", label: "여유 있을 때만", items: [
     ["트라이셉 푸시다운", "3 × 12", "15", "로프 · 팔꿈치 몸통 옆 고정", "덤벨 OH 익스텐션 5kg"],
     ["스트레이트암 풀다운", "3 × 12", "15", "팔 편 채로 · 광배(겨드랑이~옆구리)"],
+    ["페이스풀 (로프)", "3 × 15", "15", "얼굴 높이 케이블 · 손을 귀 옆으로 · 견갑골 사이만 잡힘", "리어델트 플라이"],
+    ["케이블 컬", "3 × 12", "10", "이두 · 팔꿈치 옆구리 고정", "덤벨 컬 5kg"],
+    ["힙 어브덕션 (머신)", "3 × 15", "25", "외전(옆) · 오른쪽 가동범위 우선 · 단위 확인", "사이드 라잉 힙 레이즈"],
     ["캡틴체어 니레이즈", "3 × 15", "맨몸", "하복부 · 반동 X", "크런치 3×15"]
   ]}
 ];
 
 const PLANS = {
-  30: { label: "30분", total: 3, quota: { shoulder: 1, lower: 1, pull: 1 },
+  30: { label: "30분", total: 3, quota: { shoulder: 1, hinge: 1, pull: 1 },
         run: { min: 20, mode: "세게", hr: "심박 165↓", spd: "8-8.5 km/h", dur: "10분" } },
-  45: { label: "45분", total: 5, quota: { shoulder: 1, lower: 2, push: 1, pull: 1 },
+  45: { label: "45분", total: 5, quota: { shoulder: 1, squat: 1, hinge: 1, push: 1, pull: 1 },
         run: { min: 15, mode: "보통", hr: "심박 155↓", spd: "7-7.5 km/h", dur: "15분" } },
-  60: { label: "1시간+", total: 7, quota: { shoulder: 2, lower: 2, push: 1, pull: 1, extra: 1 },
+  60: { label: "1시간+", total: 7, quota: { shoulder: 2, squat: 1, hinge: 1, push: 1, pull: 1, extra: 1 },
         run: { min: 20, mode: "편하게", hr: "심박 145↓", spd: "6.5-7 km/h", dur: "20분" } }
 };
 PLANS[30].run.dur = "10분";
 
-const SHORT = { shoulder: "어깨", lower: "하체", push: "밀기", pull: "당기기", extra: "여유" };
+const SHORT = { shoulder: "어깨", squat: "앞", hinge: "뒤", push: "밀기", pull: "당기기", extra: "여유" };
 const MENU_KEY = "menu_state_v1", MENU_W_KEY = "menu_weights_v1", MODE_KEY = "app_mode_v1";
-const blankMenu = () => ({ date: todayStr(), plan: null, done: {}, wt: {}, memo: {}, run: { done: false, note: "" } });
+const blankMenu = () => ({ date: todayStr(), plan: null, done: {}, wt: {}, memo: {}, other: [], run: { done: false, note: "" } });
 const loadMenu = () => {
   try {
     const raw = localStorage.getItem(MENU_KEY);
@@ -96,7 +108,7 @@ const loadMenu = () => {
     const s = JSON.parse(raw);
     if (s.date !== todayStr()) return blankMenu();
     return { date: s.date, plan: s.plan != null ? s.plan : null, done: s.done || {}, wt: s.wt || {},
-             memo: s.memo || {}, run: s.run || { done: false, note: "" } };
+             memo: s.memo || {}, other: s.other || [], run: s.run || { done: false, note: "" } };
   } catch (e) { return blankMenu(); }
 };
 const saveMenu = s => { try { localStorage.setItem(MENU_KEY, JSON.stringify(s)); } catch (e) {} };
@@ -136,9 +148,15 @@ function MenuBody() {
   };
   const setMemo = (id, v) => setSt(s => ({ ...s, memo: { ...s.memo, [id]: v } }));
 
+  const others = st.other || [];
+  const addOther = () => setSt(s => ({ ...s, other: [...(s.other || []), { id: "o" + Date.now() + Math.floor(Math.random() * 1000), name: "", wt: "", memo: "" }] }));
+  const setOther = (id, k, v) => setSt(s => ({ ...s, other: (s.other || []).map(o => o.id === id ? { ...o, [k]: v } : o) }));
+  const delOther = id => setSt(s => ({ ...s, other: (s.other || []).filter(o => o.id !== id) }));
+
   const counts = {};
   MENU.forEach(c => { counts[c.key] = c.items.filter((_, i) => st.done[c.key + "_" + i]).length; });
-  const totalDone = Object.values(counts).reduce((a, b) => a + b, 0);
+  const otherDone = others.filter(o => (o.name || "").trim()).length;
+  const totalDone = Object.values(counts).reduce((a, b) => a + b, 0) + otherDone;
 
   const reset = () => {
     if (window.confirm("오늘 메뉴판 기록 초기화?")) setSt(blankMenu());
@@ -153,6 +171,13 @@ function MenuBody() {
       const ws = w ? " / " + (/^[\d.]+$/.test(w) ? w + " kg" : w) : "";
       out.push(`- ${it[0]} / ${it[1]}${ws} → ${st.memo[id] || ""}`);
     }));
+    others.forEach(o => {
+      const nm = (o.name || "").trim();
+      if (!nm) return;
+      const w = (o.wt || "").trim();
+      const ws = w ? " / " + (/^[\d.]+$/.test(w) ? w + " kg" : w) : "";
+      out.push(`- ${nm}${ws} → ${o.memo || ""}`);
+    });
     if (st.run.done) out.push(`- 러닝 / ${plan.run.dur} · ${plan.run.mode} (${plan.run.hr}) → ${st.run.note || ""}`);
     return out.join("\n");
   };
@@ -249,6 +274,28 @@ function MenuBody() {
         })));
   });
 
+  const inputBase = { background: BG, border: `1px solid ${BORDER}`, borderRadius: "8px", color: TEXT, padding: "9px 11px", fontSize: "13.5px", boxSizing: "border-box" };
+  const otherCard = React.createElement("div", { style: { marginBottom: "20px" } },
+    React.createElement("div", { style: { display: "flex", alignItems: "baseline", gap: "9px", marginBottom: "8px", padding: "0 2px" } },
+      React.createElement("span", { style: { fontSize: "15px", fontWeight: 700, color: TEXT } }, "기타"),
+      React.createElement("span", { style: { ...monoStyle, fontSize: "11.5px", color: TEXT_FAINT } }, "목록에 없는 것")),
+    React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: "7px" } },
+      others.map(o => React.createElement("div", { key: o.id,
+        style: { background: (o.name || "").trim() ? CARD_BG_DONE : CARD_BG, border: `1px solid ${(o.name || "").trim() ? BORDER_ACCENT : BORDER}`, borderRadius: "12px", padding: "12px 13px", transition: "background 0.2s, border-color 0.2s" } },
+        React.createElement("div", { style: { display: "flex", gap: "7px", alignItems: "center", marginBottom: "8px" } },
+          React.createElement("input", { type: "text", value: o.name, onChange: e => setOther(o.id, "name", e.target.value), placeholder: "종목 이름",
+            style: { ...inputBase, flex: 1, fontWeight: 600, minWidth: 0 } }),
+          React.createElement("input", { type: "text", inputMode: "decimal", value: o.wt, onChange: e => setOther(o.id, "wt", e.target.value), placeholder: "무게",
+            style: { ...inputBase, flex: "0 0 82px", minWidth: 0, color: ACCENT, fontWeight: 700, ...monoStyle } }),
+          React.createElement("button", { onClick: () => delOther(o.id), className: "tap",
+            style: { flex: "0 0 auto", background: "transparent", border: "none", color: TEXT_FAINT, padding: "4px", cursor: "pointer", display: "flex", alignItems: "center" } },
+            React.createElement(X, { size: 16, strokeWidth: 2.5 }))),
+        React.createElement("textarea", { value: o.memo, onChange: e => setOther(o.id, "memo", e.target.value), placeholder: "세트 × 횟수 / 느낌...", rows: 2,
+          style: { ...inputBase, width: "100%", resize: "vertical", minHeight: "40px", lineHeight: 1.5 } }))),
+      React.createElement("button", { onClick: addOther, className: "tap",
+        style: { background: "transparent", border: `1px dashed ${BORDER_ACCENT}`, color: ACCENT, padding: "13px 0", borderRadius: "12px", cursor: "pointer", ...monoStyle, fontSize: "11.5px", fontWeight: 700, letterSpacing: "0.1em" } },
+        "+ 종목 추가")));
+
   const runCard = React.createElement("div", { style: { marginBottom: "20px" } },
     React.createElement("div", { style: { display: "flex", alignItems: "baseline", gap: "9px", marginBottom: "8px", padding: "0 2px" } },
       React.createElement("span", { style: { fontSize: "15px", fontWeight: 700, color: TEXT } }, "러닝"),
@@ -275,7 +322,7 @@ function MenuBody() {
     React.createElement("div", { style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: "14px", padding: "0 2px" } },
       React.createElement("div", { style: { ...monoStyle, fontSize: "17px", fontWeight: 700, color: TEXT, letterSpacing: "0.02em" } }, st.date),
       React.createElement("div", { style: { fontSize: "12px", color: TEXT_DIM } }, "비어있는 기구로 골라서")),
-    quotaRow, sections, runCard,
+    quotaRow, sections, otherCard, runCard,
     React.createElement("div", { style: { display: "flex", gap: "8px", marginTop: "22px" } },
       React.createElement("button", { onClick: copy, className: "tap", style: { flex: 1, background: "transparent", color: ACCENT, border: `1px solid ${BORDER_ACCENT}`, padding: "12px 0", borderRadius: "10px", cursor: "pointer", ...monoStyle, fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" } },
         React.createElement(Copy, { size: 12, strokeWidth: 2.5 }), "세션 복사"),
